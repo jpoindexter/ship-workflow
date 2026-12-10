@@ -16,6 +16,10 @@ $ship-workflow Fix the CSV header, verify that quoted commas survive export, and
 
 A numbered list works too. The agent selects the depth for each outcome, uses relevant skills during the work, and reports what it verified. If an item is blocked, independent items can still finish.
 
+## Learn which host works for this project
+
+Try `$ship-workflow Learn from this fix. Trace the export path, repair the missing header and verify it by reopening the CSV.` Use `/ship-workflow` in Claude Code. The same command checks comparable local outcomes when host choice matters, uses an existing Graphify graph for relationship questions, and continues the requested work. To inspect history without adding a run, ask it to compare prior Standard fixes in this project. [How host selection and local recording work](skills/ship-workflow/references/host-learning.md).
+
 ## Start in five minutes
 
 1. Read the [skill](skills/ship-workflow/SKILL.md). Choose Light, Standard or Deep based on the cost of a wrong answer.

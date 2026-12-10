@@ -16,6 +16,12 @@ Take the work from the text following the skill name. Accept one task, a sentenc
 
 Start with the task the user authorized. A request for a plan ends at a plan. A request for review ends with findings. Use the project's normal approval checkpoints. Use existing Factory stages, Claude workflows or team conventions where present. This skill works on its own too.
 
+## Choose the host and learn
+
+When host choice matters or the user says “learn”, use [the local host comparison](references/host-learning.md) before choosing an approach and after checking the result. Read comparable project outcomes, favor an available host that can run the acceptance check, and record observed results within the requested scope. The same invocation continues the work. A recommendation alone never launches another host.
+
+For a question about ownership, callers or dependencies, query the project's existing Graphify graph first when available. Run `graphify query "symbol or relationship" --budget 600` from that repository and confirm the candidate against current source. With a missing, stale or unhelpful graph, use direct search. Keep indexing project-scoped and local. A hosted extraction, upload or paid rebuild needs separate authorization. A small known change can go directly to its source.
+
 ## Set the cost of a wrong answer
 
 - **Light** — One known owner, easy reversal, clear result. Inspect a working neighbor, make the smallest change and operate the changed control or command. No planning document is necessary.
