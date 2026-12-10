@@ -68,3 +68,9 @@ npm install --no-save --package-lock=false playwright@1.65.0
 npx playwright install webkit
 node checks/packing.mjs 617
 ```
+
+## A task to try
+
+After fixing a document export, reopen the result in its intended consumer and inspect both the changed field and a neighboring field.
+
+Open [ship-workflow](skills/ship-workflow/SKILL.md).
