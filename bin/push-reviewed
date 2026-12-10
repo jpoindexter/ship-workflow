@@ -1,0 +1,27 @@
+#!/bin/sh
+# Submit one already reviewed local commit to its matching topic branch.
+set -eu
+fail() { printf '%s\n' "$*" >&2; exit 1; }
+[ "$#" -eq 3 ] || fail 'Usage: push-reviewed REMOTE TOPIC-BRANCH FULL-REVIEWED-COMMIT'
+remote=$1
+branch=$2
+reviewed=$3
+case "$remote" in -*) fail 'Use the name of a configured remote.';; esac
+git remote | grep -Fx -e "$remote" >/dev/null || fail 'Unknown remote.'
+# Read back exactly where a push goes. Refuse multi-destination remote configs.
+url=$(git remote get-url --push --all "$remote")
+case "$url" in ''|-*|*'
+'*) fail 'One push destination is required.';; esac
+git check-ref-format --branch "$branch" >/dev/null || fail 'Invalid branch.'
+[ "$(git symbolic-ref --quiet --short HEAD)" = "$branch" ] || fail 'Switch to the reviewed topic branch first.'
+[ "$(git rev-parse --verify HEAD)" = "$reviewed" ] || fail 'HEAD differs from the reviewed full commit ID.'
+[ -z "$(git status --porcelain --untracked-files=normal)" ] || fail 'Working tree differs from the reviewed commit. Preserve pending work before pushing.'
+default=$(git ls-remote --symref "$url" HEAD | sed -n 's|^ref: refs/heads/\([^[:space:]]*\)[[:space:]]HEAD$|\1|p')
+[ -n "$default" ] || fail 'Remote default branch is unknown. Use the repository bootstrap process for an empty remote.'
+case "$branch" in main|master|"$default") fail 'Use a topic branch. This helper does not publish to the default branch.';; esac
+ref=refs/heads/$branch
+# Explicit refspec, no force, mirror or tags. Bypass no hooks or protections.
+git -c push.followTags=false push --no-follow-tags --recurse-submodules=no "$url" "$reviewed:$ref"
+actual=$(git ls-remote --exit-code "$url" "$ref" | cut -f1)
+[ "$actual" = "$reviewed" ] || fail 'Readback differs or is unavailable. Inspect the destination before retrying.'
+printf 'Verified %s at %s on %s\n' "$branch" "$actual" "$remote"
