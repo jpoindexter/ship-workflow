@@ -18,7 +18,7 @@ A numbered list works too. The agent selects the depth for each outcome, uses re
 
 ## Learn which host works for this project
 
-Try `$ship-workflow Learn from this fix. Trace the export path, repair the missing header and verify it by reopening the CSV.` Use `/ship-workflow` in Claude Code. The same command checks comparable local outcomes when host choice matters, uses an existing Graphify graph for relationship questions, and continues the requested work. To inspect history without adding a run, ask it to compare prior Standard fixes in this project. [How host selection and local recording work](skills/ship-workflow/references/host-learning.md).
+Try `$ship-workflow Learn from this fix. Trace the export path, repair the missing header and verify it by reopening the CSV.` Use `/ship-workflow` in Claude Code. The same command checks comparable local outcomes when host choice matters, then continues the requested work. Graphify is optional. To inspect history without adding a run, ask it to compare prior Standard fixes in this project. [How host selection and local recording work](skills/ship-workflow/references/host-learning.md).
 
 ## Start in five minutes
 

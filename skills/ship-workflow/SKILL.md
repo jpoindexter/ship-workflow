@@ -20,7 +20,7 @@ Start with the task the user authorized. A request for a plan ends at a plan. A 
 
 When host choice matters or the user says “learn”, use [the local host comparison](references/host-learning.md) before choosing an approach and after checking the result. Read comparable project outcomes, favor an available host that can run the acceptance check, and record observed results within the requested scope. The same invocation continues the work. A recommendation alone never launches another host.
 
-For a question about ownership, callers or dependencies, query the project's existing Graphify graph first when available. Run `graphify query "symbol or relationship" --budget 600` from that repository and confirm the candidate against current source. With a missing, stale or unhelpful graph, use direct search. Keep indexing project-scoped and local. A hosted extraction, upload or paid rebuild needs separate authorization. A small known change can go directly to its source.
+Start with the relevant source and tests. If an ownership or dependency question still spans several modules, use an existing local graph when it will save investigation, or when the user requests it. Confirm any candidate in current source. Ship Workflow and host learning work without Graphify. Skip indexing, graph refreshes and hosted extraction unless separately requested.
 
 ## Set the cost of a wrong answer
 
