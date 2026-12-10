@@ -1,9 +1,18 @@
 ---
 name: ship-workflow
-description: Plan, implement and verify a software change through its actual user journey. Use for feature work, bug fixes, migrations and scoped technical reviews when deciding how much evidence a change needs.
+description: Carry one or more engineering tasks from the user's request through the applicable planning, implementation, verification and review steps. Use for features, fixes, migrations, technical plans and reviews.
 ---
 
 # Ship Workflow
+
+## One invocation for a list of tasks
+
+Take the work from the text following the skill name. Accept one task, a sentence, a list or issue links. Resolve references from the current conversation or project when clear. If no target can be identified, ask which task to run.
+
+- Keep every requested outcome and any limits attached to it. Group related parts of one user journey. For separate tasks, keep the user's order unless a dependency requires a different sequence.
+- Choose Light, Standard or Deep per outcome. For implementation, move through Plan, Build, Verify and Review below without waiting for another invocation between stages or items. Use the relevant installed specialist skills and required project checks as you reach them. For plan-only or review-only items, deliver the requested plan or findings and leave the target unchanged.
+- If an item needs missing input or permission, name what would unblock it and continue independent items. Preserve dependencies and existing approval checkpoints. The word “ship” by itself does not authorize a push, merge, deployment or external update.
+- Finish with one short result per requested outcome. Include the check actually run or the remaining blocker. Reuse shared checks when they cover more than one item.
 
 Start with the task the user authorized. A request for a plan ends at a plan. A request for review ends with findings. Use the project's normal approval checkpoints. Use existing Factory stages, Claude workflows or team conventions where present. This skill works on its own too.
 

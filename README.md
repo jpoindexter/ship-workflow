@@ -6,6 +6,16 @@ A small engineering skill for teams working with coding agents. Pick one user jo
 
 **Upstream project** · [Cursor’s original pstack plugin](https://github.com/cursor/plugins/tree/main/pstack). This independently authored companion can be used alongside it or on its own. The workflow below integrates pstack techniques with Factory planning, verification and review.
 
+## Invoke it once
+
+In Codex, type `$ship-workflow` followed by the work. In Claude Code, type `/ship-workflow` followed by the same request. Here is a request you can paste into Codex.
+
+```text
+$ship-workflow Fix the CSV header, verify that quoted commas survive export, and review the importer without changing it.
+```
+
+A numbered list works too. The agent selects the depth for each outcome, uses relevant skills during the work, and reports what it verified. If an item is blocked, independent items can still finish.
+
 ## Start in five minutes
 
 1. Read the [skill](skills/ship-workflow/SKILL.md). Choose Light, Standard or Deep based on the cost of a wrong answer.
